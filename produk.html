@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARUNGKU - Toko Kopi & Rokok Kretek Asli Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fff;
+      padding: 10px 20px;
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.2em;
+      color: #333;
+    }
+
+    .menu-toggle {
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1001;
+      color: #333;
+    }
+
+    .navbar-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 250px;
+      height: 100%;
+      background-color: #333;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      padding-top: 60px;
+    }
+
+    .navbar-menu.active {
+      transform: translateX(0);
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-list li {
+      border-bottom: 1px solid #444;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-link:hover {
+      background-color: #575757;
+    }
+
+    .cart-link {
+      background-color: #444;
+    }
+
+    #cart-count {
+      background: red;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-left: auto;
+    }
+  </style>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navbarMenu");
+      menu.classList.toggle("active");
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://hosting.renderforestsites.com/26601345/1305938/media/be5c4cc727a637f0233e2dc53049bbab.png" alt="Logo WARUNGKU" style="height:38px;width:38px;border-radius:50%;margin-right:8px;object-fit:cover;box-shadow:0 2px 8px rgba(40,167,69,0.10);">
+      <span class="logo-text">WARUNGKU</span>
+     <span class="verified-badge" style="margin-left:6px;">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Twitter_Verified_Badge.svg" alt="Verified" style="height:18px;width:auto;">
+</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <nav class="navbar-menu" id="navbarMenu">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="produk.html" class="nav-link"><i class="fas fa-box-open"></i> Produk</a></li>
+      <li><a href="tentang.html" class="nav-link"><i class="fas fa-users"></i> Tentang Kami</a></li>
+      <li><a href="tentang.html#testimoni" class="nav-link"><i class="fas fa-comment-dots"></i> Testimoni</a></li>
+      <li><a href="kontak.html" class="nav-link"><i class="fas fa-envelope"></i> Kontak</a></li>
+      <li><a href="keranjang.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Keranjang <span id="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+ </header>
+  <main>
+    <section class="produk-unggulan">
+      <h2>Katalog Produk</h2>
+      <!-- PRODUK GRID -->
+      <div class="produk-grid">
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://image.dailymartazzahra.com/s3/productimages/webp/co37129/p918181/w600-h600/74f05d70-3988-46f3-b354-bda1131c25d6.png" alt="Rokok LA Bold" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Rokok LA Bold</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.315 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 480.000 <span style="font-size:0.8em; color:#888;">/ slop</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Rokok LA Bold', 480000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://i.pinimg.com/736x/cc/05/c0/cc05c0efe626c77a598b6aa97c36bd74.jpg" alt="Rokok Sampoerna Mild" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Rokok Sampoerna Mild</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.890 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 525.000 <span style="font-size:0.8em; color:#888;">/ slop</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Rokok Sampoerna Mild', 525000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://image.dailymartazzahra.com/s3/productimages/webp/co37129/p864891/w600-h600/219a3edf-f6c3-4ef2-a4cd-ae0c31e47bfd.png" alt="Rokok Djarum Super" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Rokok Djarum Super</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.120 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 450.000 <span style="font-size:0.8em; color:#888;">/ slop</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Rokok Djarum Super', 450000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://images.tokopedia.net/img/cache/250-square/VqbcmM/2024/7/1/a334e789-5e62-43b2-ad66-260e41f61af2.jpg" alt="Rokok Twizz" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Rokok Twizz</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.045 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 420.000 <span style="font-size:0.8em; color:#888;">/ slop</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Rokok Twizz', 420000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/medium/MTA-2582285/esse-change_esse-change-filter-slim-biru-rokok--20-batang--bungkus-_full03.jpg" alt="Rokok Esse Change" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Rokok Esse Change</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.300 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 495.000 <span style="font-size:0.8em; color:#888;">/ slop</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Rokok Esse Change', 495000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtyIctSSfaubeHrDgT1N-5U41CSiJ-mIn2Dt5chGu4rlcjBUEQtgpE9yGA048K10VVfRoVPOM4FTt3eMeBn_XcrJ3JtILdg49M0PHiqGWGP7C6ctHZ-vAxFAIlzIxAGPBZc8v9LXKM5lTD/s1600/20170309_104028.jpg" alt="Rokok Dji Sam Soe" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Rokok Dji Sam Soe</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.150 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 510.000 <span style="font-size:0.8em; color:#888;">/ slop</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Rokok Dji Sam Soe', 510000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://down-id.img.susercontent.com/file/id-11134207-7r991-lxjjixq2bzii96" alt="Kopi Kapal Api" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Kopi Kapal Api</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.800 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 180.000 <span style="font-size:0.8em; color:#888;">/ pack</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Kopi Kapal Api', 180000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://down-id.img.susercontent.com/file/id-11134207-7rasa-m222q4pj8u5k36" alt="Kopi Nescafe" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Kopi Nescafe</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.400 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">210.000 <span style="font-size:0.8em; color:#888;">/ pack</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Kopi Nescafe', 21000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://media.monotaro.id/mid01/full/Perlengkapan%20Dapur%20%26%20Horeka/Minuman/Kopi/Kopi%20ABC%20Kopi%20Susu/euP101547534-7.jpg" alt="Kopi ABC Susu" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Kopi ABC Susu</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.100 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 155.000 <span style="font-size:0.8em; color:#888;">/ pack</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Kopi ABC Susu', 155000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+
+        <div class="produk-card" style="border:1px solid #eee; border-radius:12px; padding:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.05); text-align:left;">
+          <img src="https://media.monotaro.id/mid01/big/Perlengkapan%20Dapur%20%26%20Horeka/Minuman/Kopi/Good%20Day%20Kopi%20Instan%203in1/Good%20Day%20Kopi%20Instan%203in1%20Mocacinno%2020g%2030pcs/kiS000010738-4.jpg" alt="Kopi Good Day" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+          <h4 style="font-size:1.2em; margin-bottom:0.5rem;">Kopi Good Day</h4>
+          <div style="display:flex; align-items:center; margin-bottom:0.5rem;">
+            <div class="stars" style="color:#ffc107;">★★★★★</div>
+            <span style="margin-left:8px; color:#555;">(2.250 ulasan)</span>
+          </div>
+          <p style="font-size:1.3em; font-weight:700; color:#28a745; margin-bottom:1rem;">Rp 170.000 <span style="font-size:0.8em; color:#888;">/ pack</span></p>
+          <form onsubmit="event.preventDefault(); addToCart('Kopi Good Day', 170000, this.jumlah.value)" style="display:flex; gap:8px;">
+            <input type="number" name="jumlah" min="1" value="1" style="width:60px; text-align:center; border-radius:8px; border:1px solid #ccc;">
+            <button type="submit" class="btn-keranjang" style="flex:1; background:#28a745; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:600;">Tambah</button>
+          </form>
+        </div>
+      </div>
+      
+    </section>
+  </main>
+  <footer>
+    <div class="footer-links">
+      <a href="kebijakan.html">Kebijakan Pengembalian</a>
+      <a href="syarat.html">Syarat & Ketentuan</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-badges">
+      <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa" style="height:32px;">
+      <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="MasterCard" style="height:32px;">
+      <img src="https://img.icons8.com/fluency/48/bank-cards.png" alt="Bank Transfer" style="height:32px;">
+      <img src="https://img.icons8.com/fluency/48/000000/security-ssl.png" alt="SSL Secure" style="height:32px;">
+    </div>
+    <p>&copy; 2024 WARUNGKU. All rights reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    // Modifikasi addToCart agar bisa menerima jumlah
+    function addToCart(nama, harga, jumlah) {
+      jumlah = parseInt(jumlah) || 1;
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const idx = cart.findIndex(item => item.nama === nama);
+      if (idx > -1) {
+        cart[idx].jumlah += jumlah;
+      } else {
+        cart.push({ nama, harga, jumlah });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      alert('Produk ditambahkan ke keranjang!');
+    }
+  </script>
+  <!-- TOMBOL WHATSAPP DI BAWAH -->
+  <div class="wa-float">
+    <a href="https://wa.me/6285863480857" target="_blank" class="btn-wa-big">Chat Admin di WhatsApp</a>
+  </div>
+  <!-- Tombol WhatsApp Live Chat -->
+<div class="wa-chat-container">
+  <div class="wa-bubble" id="wa-bubble">Ada yang bisa dibantu?</div>
+  <a href="https://wa.me/6285863480857?text=Halo%20admin%2C%20saya%20ingin%20bertanya" class="wa-button" target="_blank" title="Hubungi via WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="white" width="28" height="28">
+      <path d="M380.9 97.1C339-3.6 215.2-30 127.7 36.2 47.5 95.3 30.6 207.6 89.6 287.7l-22.5 84.5c-2.9 11.1 7.8 20.5 18.2 16.1l90-36.4c79.4 36.5 174.1-3.6 210.4-83.6 30.4-66.7 6.8-147.5-55.8-171.2zM224 370.5c-29.2 0-58.4-7.7-84.2-22.3l-5.9-3.4-53.5 21.6 12.5-47-3.9-5.1C69.3 270.3 53.7 216 78.7 168.4 112.4 99.7 200.5 80 266.4 128.7c65.3 48.1 74.2 139.2 18.3 193.3-20.6 20.3-48.1 31.5-76.7 31.5z"/>
+    </svg>
+  </a>
+</div>
+<script>
+  window.addEventListener("load", () => {
+    const bubble = document.getElementById("wa-bubble");
+    setTimeout(() => {
+      bubble.style.opacity = "0";
+    }, 5000); // balon hilang setelah 5 detik
+  });
+</script>
+</body>
+</html> 

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARUNGKU - Toko Kopi & Rokok Kretek Asli Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fff;
+      padding: 10px 20px;
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.2em;
+      color: #333;
+    }
+
+    .menu-toggle {
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1001;
+      color: #333;
+    }
+
+    .navbar-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 250px;
+      height: 100%;
+      background-color: #333;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      padding-top: 60px;
+    }
+
+    .navbar-menu.active {
+      transform: translateX(0);
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-list li {
+      border-bottom: 1px solid #444;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-link:hover {
+      background-color: #575757;
+    }
+
+    .cart-link {
+      background-color: #444;
+    }
+
+    #cart-count {
+      background: red;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-left: auto;
+    }
+  </style>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navbarMenu");
+      menu.classList.toggle("active");
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://hosting.renderforestsites.com/26601345/1305938/media/be5c4cc727a637f0233e2dc53049bbab.png" alt="Logo WARUNGKU" style="height:38px;width:38px;border-radius:50%;margin-right:8px;object-fit:cover;box-shadow:0 2px 8px rgba(40,167,69,0.10);">
+      <span class="logo-text">WARUNGKU</span>
+     <span class="verified-badge" style="margin-left:6px;">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Twitter_Verified_Badge.svg" alt="Verified" style="height:18px;width:auto;">
+</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+ <nav class="navbar-menu" id="navbarMenu">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="produk.html" class="nav-link"><i class="fas fa-box-open"></i> Produk</a></li>
+      <li><a href="tentang.html" class="nav-link"><i class="fas fa-users"></i> Tentang Kami</a></li>
+      <li><a href="tentang.html#testimoni" class="nav-link"><i class="fas fa-comment-dots"></i> Testimoni</a></li>
+      <li><a href="kontak.html" class="nav-link"><i class="fas fa-envelope"></i> Kontak</a></li>
+      <li><a href="keranjang.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Keranjang <span id="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+  </header>
+  <main>
+    <section class="tentang-kami-hero" style="background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1559925393-53e1ed5a72c5?q=80&w=2070&auto=format&fit=crop'); background-size:cover; background-position:center; padding: 4rem 1rem; text-align:center; color:#fff;">
+      <h1 style="font-size:2.8em; font-weight:700; margin-bottom:0.5rem;">Menghubungkan Hati, Mengobati Rindu</h1>
+      <p style="font-size:1.2em; max-width:700px; margin:0 auto; opacity:0.9;">WARUNGKU bukan sekadar toko. Kami adalah jembatan Anda menuju cita rasa otentik Indonesia, di mana pun Anda berada.</p>
+    </section>
+
+    <section class="kisah-kami" style="padding: 3rem 1rem; max-width:800px; margin:auto; text-align:center;">
+      <h2 style="font-size:2.2em; color:#28a745; margin-bottom:1rem;">Kisah Kami</h2>
+      <p style="line-height:1.7; color:#333;">Berawal dari kerinduan kami sendiri sebagai perantau, WARUNGKU didirikan dengan satu mimpi sederhana: membawa "rasa rumah" lebih dekat kepada komunitas Indonesia di seluruh dunia. Kami mengerti betapa berharganya sebungkus rokok kretek favorit atau secangkir kopi yang aromanya mengingatkan pada pagi di kampung halaman. Dari situlah perjalanan kami dimulai, untuk memastikan setiap perantau dapat dengan mudah menikmati produk asli Indonesia.</p>
+    </section>
+
+    <section class="komitmen-kami" style="background:#f8f9fa; padding: 3rem 1rem;">
+      <div style="max-width:900px; margin:auto; text-align:center;">
+        <h2 style="font-size:2.2em; color:#28a745; margin-bottom:2rem;">Komitmen Kami Untuk Anda</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:2rem; justify-content:center;">
+          <div class="komitmen-item" style="flex:1; min-width:250px; text-align:center;">
+            <img src="https://img.icons8.com/fluency/96/verified-badge.png" alt="Produk Asli" style="width:80px; height:80px; margin-bottom:1rem;">
+            <h3 style="font-size:1.4em; margin-bottom:0.5rem;">100% Produk Asli</h3>
+            <p>Kami bekerja sama langsung dengan produsen terpercaya untuk menjamin setiap produk yang Anda terima adalah otentik.</p>
+          </div>
+          <div class="komitmen-item" style="flex:1; min-width:250px; text-align:center;">
+            <img src="https://images.g2crowd.com/uploads/product/image/large_detail/large_detail_fb3a3d216be0708155202dae203542f1/ed6e0f60-9792-48c2-9c42-3be6290431ae.png" alt="Pengiriman Global" style="width:80px; height:80px; margin-bottom:1rem;">
+            <h3 style="font-size:1.4em; margin-bottom:0.5rem;">Pengiriman Global Terpercaya</h3>
+            <p>Dengan pengalaman mengirim ke berbagai negara, kami memastikan pesanan Anda sampai dengan aman dan tepat waktu.</p>
+          </div>
+          <div class="komitmen-item" style="flex:1; min-width:250px; text-align:center;">
+            <img src="https://img.icons8.com/fluency/96/customer-support.png" alt="Layanan Pelanggan" style="width:80px; height:80px; margin-bottom:1rem;">
+            <h3 style="font-size:1.4em; margin-bottom:0.5rem;">Layanan Sepenuh Hati</h3>
+            <p>Tim kami siap membantu Anda di setiap langkah, memastikan pengalaman belanja Anda mudah dan menyenangkan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimoni" id="testimoni" style="padding: 3rem 1rem; background:#fff;">
+      <h2 style="text-align:center; font-size:2.2em; color:#28a745; margin-bottom:2rem;">Apa Kata Pelanggan Setia Kami</h2>
+      <div class="testimoni-list" style="max-width:1000px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;">
+        
+        <div class="testimoni-card" style="background:#f8f9fa; border:1px solid #eee; border-radius:12px; padding:1.5rem; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+          <div style="display:flex; align-items:center; margin-bottom:1rem;">
+            <img src="https://www.mgwexpress.com/wp-content/uploads/2023/02/WhatsApp-Image-2023-02-13-at-13.37.45-1.jpeg" alt="Fadli" style="width:50px; height:50px; border-radius:50%; margin-right:1rem; object-fit:cover;">
+            <div>
+              <b style="font-size:1.1em;">Fadli</b>
+              <span style="color:#555; display:block;">Dubai, UAE</span>
+            </div>
+          </div>
+          <div class="stars" style="color:#ffc107; margin-bottom:0.5rem;">★★★★★</div>
+          <p style="color:#333;">"Awalnya ragu pesan ke Dubai, takut tidak sampai. Ternyata prosesnya cepat dan adminnya sangat membantu. Paket Sampoerna Mild saya sampai dengan aman. Rasanya seperti kembali ke Indonesia sejenak. Terima kasih WARUNGKU!"</p>
+          <span style="font-size:0.9em; color:#28a745; font-weight:600;">Pembelian Terverifikasi</span>
+        </div>
+
+        <div class="testimoni-card" style="background:#f8f9fa; border:1px solid #eee; border-radius:12px; padding:1.5rem; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+          <div style="display:flex; align-items:center; margin-bottom:1rem;">
+            <img src="https://cdn0-production-images-kly.akamaized.net/YHtIRaTy3Imgu6xE8v0mTx0OS9s=/500x667/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/4533066/original/000677500_1691651752-1.jpg" alt="Siti" style="width:50px; height:50px; border-radius:50%; margin-right:1rem; object-fit:cover;">
+            <div>
+              <b style="font-size:1.1em;">Siti</b>
+              <span style="color:#555; display:block;">Riyadh, Saudi Arabia</span>
+            </div>
+          </div>
+          <div class="stars" style="color:#ffc107; margin-bottom:0.5rem;">★★★★★</div>
+          <p style="color:#333;">"Kopi Kapal Api di sini rasanya sama persis seperti di tanah air. Pengiriman ke Riyadh juga lancar. Sangat direkomendasikan untuk teman-teman perantau yang kangen produk Indonesia."</p>
+          <span style="font-size:0.9em; color:#28a745; font-weight:600;">Pembelian Terverifikasi</span>
+        </div>
+
+        <div class="testimoni-card" style="background:#f8f9fa; border:1px solid #eee; border-radius:12px; padding:1.5rem; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+          <div style="display:flex; align-items:center; margin-bottom:1rem;">
+            <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p1/95/2025/04/27/IMG-20250425-WA0019-3748056354.jpg" alt="Lestari" style="width:50px; height:50px; border-radius:50%; margin-right:1rem; object-fit:cover;">
+            <div>
+              <b style="font-size:1.1em;">Lestari</b>
+              <span style="color:#555; display:block;">Kuala Lumpur, Malaysia</span>
+            </div>
+          </div>
+          <div class="stars" style="color:#ffc107; margin-bottom:0.5rem;">★★★★★</div>
+          <p style="color:#333;">"Sudah beberapa kali order dari Malaysia, selalu puas dengan pelayanan dan kualitasnya. Pengemasan sangat rapi dan aman. Sukses terus untuk WARUNGKU!"</p>
+          <span style="font-size:0.9em; color:#28a745; font-weight:600;">Pembelian Terverifikasi</span>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-links">
+      <a href="kebijakan.html">Kebijakan Pengembalian</a>
+      <a href="syarat.html">Syarat & Ketentuan</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-badges">
+      <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa" style="height:32px;">
+      <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="MasterCard" style="height:32px;">
+     <img src="https://img.icons8.com/fluency/48/bank-cards.png" alt="Bank Transfer" style="height:32px;">
+      <img src="https://img.icons8.com/fluency/48/000000/security-ssl.png" alt="SSL Secure" style="height:32px;">
+    </div>
+    <p>&copy; 2024 WARUNGKU. All rights reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html> 

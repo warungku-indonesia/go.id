@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARUNGKU - Toko Kopi & Rokok Kretek Asli Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fff;
+      padding: 10px 20px;
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.2em;
+      color: #333;
+    }
+
+    .menu-toggle {
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1001;
+      color: #333;
+    }
+
+    .navbar-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 250px;
+      height: 100%;
+      background-color: #333;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      padding-top: 60px;
+    }
+
+    .navbar-menu.active {
+      transform: translateX(0);
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-list li {
+      border-bottom: 1px solid #444;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-link:hover {
+      background-color: #575757;
+    }
+
+    .cart-link {
+      background-color: #444;
+    }
+
+    #cart-count {
+      background: red;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-left: auto;
+    }
+  </style>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navbarMenu");
+      menu.classList.toggle("active");
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://hosting.renderforestsites.com/26601345/1305938/media/be5c4cc727a637f0233e2dc53049bbab.png" alt="Logo WARUNGKU" style="height:38px;width:38px;border-radius:50%;margin-right:8px;object-fit:cover;box-shadow:0 2px 8px rgba(40,167,69,0.10);">
+      <span class="logo-text">WARUNGKU</span>
+      <span class="verified-badge" style="margin-left:6px;">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Twitter_Verified_Badge.svg" alt="Verified" style="height:18px;width:auto;">
+</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+  <nav class="navbar-menu" id="navbarMenu">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="produk.html" class="nav-link"><i class="fas fa-box-open"></i> Produk</a></li>
+      <li><a href="tentang.html" class="nav-link"><i class="fas fa-users"></i> Tentang Kami</a></li>
+      <li><a href="tentang.html#testimoni" class="nav-link"><i class="fas fa-comment-dots"></i> Testimoni</a></li>
+      <li><a href="kontak.html" class="nav-link"><i class="fas fa-envelope"></i> Kontak</a></li>
+      <li><a href="keranjang.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Keranjang <span id="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+  </header>
+  <section class="feed-section" style="max-width:600px;margin:2rem auto;">
+  <div class="feed-form" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:10px;">
+    <img src="https://hosting.renderforestsites.com/26601345/1305938/media/be5c4cc727a637f0233e2dc53049bbab.png" alt="User" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+    <form style="flex:1;" onsubmit="event.preventDefault(); showNotif(); this.reset();">
+      <input type="text" placeholder="Bagikan pengalaman belanja Anda..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #ccc;font-size:1.05em;">
+      <button type="submit" style="margin-top:8px;background:#28a745;color:#fff;border:none;padding:10px 0;width:100%;border-radius:8px;font-weight:600;font-size:1em;">Posting</button>
+    </form>
+  </div>
+  <div id="notif-popup" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.25);z-index:999;align-items:center;justify-content:center;">
+    <div style="background:#fff;padding:2rem 1.5rem;border-radius:16px;box-shadow:0 4px 24px rgba(40,167,69,0.12);max-width:340px;width:90vw;text-align:center;">
+      <div style="font-size:1.1em;color:#e53935;font-weight:700;margin-bottom:1rem;">Anda belum bisa posting</div>
+      <div style="color:#222;font-size:1em;">Karena admin belum menjadikan anda sebagai pelanggan di toko ini.</div>
+      <button onclick="closeNotif()" style="margin-top:1.2rem;background:#28a745;color:#fff;border:none;padding:10px 0;width:100%;border-radius:8px;font-weight:600;font-size:1em;">Tutup</button>
+    </div>
+  </div>
+  <!-- Postingan 1 -->
+  <div class="feed-post" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <img src="https://www.mgwexpress.com/wp-content/uploads/2023/02/WhatsApp-Image-2023-02-13-at-13.37.45-1.jpeg" alt="Ayu, Dubai" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <div>
+        <b style="color:#28a745;">Ayu</b> <span style="color:#888;font-size:0.95em;">Dubai • 2 jam lalu</span>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">"Paket rokok dan kopi sampai dengan aman di Dubai, pelayanan admin sangat ramah dan pengiriman cepat!"</div>
+    <img src="https://www.mgwexpress.com/wp-content/uploads/2023/02/WhatsApp-Image-2023-02-13-at-13.37.45-1.jpeg" alt="Paket Dubai" style="width:100%;border-radius:10px;object-fit:cover;max-height:320px;">
+    <div class="feed-badges" style="margin-top:10px;display:flex;gap:16px;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#2196f3;font-weight:600;"><svg fill="#2196f3" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1114 0A7 7 0 013 10zm7-9a9 9 0 100 18A9 9 0 0010 1zm2.293 6.293a1 1 0 00-1.414 1.414L12.586 10l-1.707 1.707a1 1 0 001.414 1.414l2.414-2.414a1 1 0 000-1.414L12.293 7.293z"/></svg>2.300 suka</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#888;font-weight:500;"><svg fill="#888" width="18" height="18" viewBox="0 0 20 20"><path d="M18 10c0 3.866-3.582 7-8 7s-8-3.134-8-7 3.582-7 8-7 8 3.134 8 7zm-8 5c3.314 0 6-2.239 6-5s-2.686-5-6-5-6 2.239-6 5 2.686 5 6 5z"/></svg>1.200 komentar</span>
+    </div>
+  </div>
+  <!-- Postingan 2 -->
+  <div class="feed-post" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <img src="https://cdn0-production-images-kly.akamaized.net/YHtIRaTy3Imgu6xE8v0mTx0OS9s=/500x667/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/4533066/original/000677500_1691651752-1.jpg" alt="Rizky, Riyadh" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <div>
+        <b style="color:#28a745;">Rizky</b> <span style="color:#888;font-size:0.95em;">Riyadh • 3 jam lalu</span>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">"Belanja di WARUNGKU sangat memuaskan, produk asli Indonesia sampai di Arab Saudi tanpa kendala. Terima kasih admin!"</div>
+    <img src="https://cdn0-production-images-kly.akamaized.net/YHtIRaTy3Imgu6xE8v0mTx0OS9s=/500x667/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/4533066/original/000677500_1691651752-1.jpg" alt="Paket Riyadh" style="width:100%;border-radius:10px;object-fit:cover;max-height:320px;">
+    <div class="feed-badges" style="margin-top:10px;display:flex;gap:16px;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#2196f3;font-weight:600;"><svg fill="#2196f3" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1114 0A7 7 0 013 10zm7-9a9 9 0 100 18A9 9 0 0010 1zm2.293 6.293a1 1 0 00-1.414 1.414L12.586 10l-1.707 1.707a1 1 0 001.414 1.414l2.414-2.414a1 1 0 000-1.414L12.293 7.293z"/></svg>2.100 suka</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#888;font-weight:500;"><svg fill="#888" width="18" height="18" viewBox="0 0 20 20"><path d="M18 10c0 3.866-3.582 7-8 7s-8-3.134-8-7 3.582-7 8-7 8 3.134 8 7zm-8 5c3.314 0 6-2.239 6-5s-2.686-5-6-5-6 2.239-6 5 2.686 5 6 5z"/></svg>1.050 komentar</span>
+    </div>
+  </div>
+  <!-- Postingan 3 (Haji) -->
+  <div class="feed-post" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p1/95/2025/04/27/IMG-20250425-WA0019-3748056354.jpg" alt="Siti, Mekkah" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <div>
+        <b style="color:#28a745;">Siti</b> <span style="color:#888;font-size:0.95em;">Mekkah • 5 jam lalu</span>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">"Walaupun lewat paket haji ternyata aman, awalnya saya ragu. Sekarang sudah percaya dan akan order lagi!"</div>
+    <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p1/95/2025/04/27/IMG-20250425-WA0019-3748056354.jpg" alt="Paket Haji" style="width:100%;border-radius:10px;object-fit:cover;max-height:320px;">
+    <div class="feed-badges" style="margin-top:10px;display:flex;gap:16px;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#2196f3;font-weight:600;"><svg fill="#2196f3" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1114 0A7 7 0 013 10zm7-9a9 9 0 100 18A9 9 0 0010 1zm2.293 6.293a1 1 0 00-1.414 1.414L12.586 10l-1.707 1.707a1 1 0 001.414 1.414l2.414-2.414a1 1 0 000-1.414L12.293 7.293z"/></svg>1.900 suka</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#888;font-weight:500;"><svg fill="#888" width="18" height="18" viewBox="0 0 20 20"><path d="M18 10c0 3.866-3.582 7-8 7s-8-3.134-8-7 3.582-7 8-7 8 3.134 8 7zm-8 5c3.314 0 6-2.239 6-5s-2.686-5-6-5-6 2.239-6 5 2.686 5 6 5z"/></svg>1.000 komentar</span>
+    </div>
+  </div>
+  <!-- Postingan 4 -->
+  <div class="feed-post" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <img src="https://pbs.twimg.com/media/EN1OrB8UwAAkWGb.jpg" alt="Dewi, Jeddah" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <div>
+        <b style="color:#28a745;">Dewi</b> <span style="color:#888;font-size:0.95em;">Jeddah • 7 jam lalu</span>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">"Paket kopi dan rokok sampai dengan selamat di Jeddah, recommended banget buat perantau!"</div>
+    <img src="https://pbs.twimg.com/media/EN1OrB8UwAAkWGb.jpg" alt="Paket Jeddah" style="width:100%;border-radius:10px;object-fit:cover;max-height:320px;">
+    <div class="feed-badges" style="margin-top:10px;display:flex;gap:16px;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#2196f3;font-weight:600;"><svg fill="#2196f3" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1114 0A7 7 0 013 10zm7-9a9 9 0 100 18A9 9 0 0010 1zm2.293 6.293a1 1 0 00-1.414 1.414L12.586 10l-1.707 1.707a1 1 0 001.414 1.414l2.414-2.414a1 1 0 000-1.414L12.293 7.293z"/></svg>2.000 suka</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#888;font-weight:500;"><svg fill="#888" width="18" height="18" viewBox="0 0 20 20"><path d="M18 10c0 3.866-3.582 7-8 7s-8-3.134-8-7 3.582-7 8-7 8 3.134 8 7zm-8 5c3.314 0 6-2.239 6-5s-2.686-5-6-5-6 2.239-6 5 2.686 5 6 5z"/></svg>1.100 komentar</span>
+    </div>
+  </div>
+  <!-- Postingan 5 -->
+  <div class="feed-post" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <img src="https://asset.kompas.com/crops/_YFAbq107QbZbzsjxcf4W42Vb6Y=/0x0:2754x1836/1200x800/data/photo/2023/08/14/64d9bb0f2191d.jpg" alt="Budi, Taiwan" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <div>
+        <b style="color:#28a745;">Budi</b> <span style="color:#888;font-size:0.95em;">Taiwan • 8 jam lalu</span>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">"Mantap! Pesanan sesuai dugaan dan sampai tepat waktu. Terima kasih Warungku!"</div>
+    <img src="https://asset.kompas.com/crops/_YFAbq107QbZbzsjxcf4W42Vb6Y=/0x0:2754x1836/1200x800/data/photo/2023/08/14/64d9bb0f2191d.jpg" alt="Paket Taiwan" style="width:100%;border-radius:10px;object-fit:cover;max-height:320px;">
+    <div class="feed-badges" style="margin-top:10px;display:flex;gap:16px;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#2196f3;font-weight:600;"><svg fill="#2196f3" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1114 0A7 7 0 013 10zm7-9a9 9 0 100 18A9 9 0 0010 1zm2.293 6.293a1 1 0 00-1.414 1.414L12.586 10l-1.707 1.707a1 1 0 001.414 1.414l2.414-2.414a1 1 0 000-1.414L12.293 7.293z"/></svg>3.500 suka</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#888;font-weight:500;"><svg fill="#888" width="18" height="18" viewBox="0 0 20 20"><path d="M18 10c0 3.866-3.582 7-8 7s-8-3.134-8-7 3.582-7 8-7 8 3.134 8 7zm-8 5c3.314 0 6-2.239 6-5s-2.686-5-6-5-6 2.239-6 5 2.686 5 6 5z"/></svg>1.800 komentar</span>
+    </div>
+  </div>
+  <!-- Postingan 6 -->
+  <div class="feed-post" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <img src="https://mediakonsumen.com/files/2022/06/IMG-20220509-WA0006.jpg" alt="Citra, Singapore" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <div>
+        <b style="color:#28a745;">Citra</b> <span style="color:#888;font-size:0.95em;">Singapore • 9 jam lalu</span>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">"Pengiriman super cepat ke Singapura. Kualitas produk tidak perlu diragukan lagi. Puas banget!"</div>
+    <img src="https://mediakonsumen.com/files/2022/06/IMG-20220509-WA0006.jpg" alt="Paket Singapore" style="width:100%;border-radius:10px;object-fit:cover;max-height:320px;">
+    <div class="feed-badges" style="margin-top:10px;display:flex;gap:16px;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#2196f3;font-weight:600;"><svg fill="#2196f3" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1114 0A7 7 0 013 10zm7-9a9 9 0 100 18A9 9 0 0010 1zm2.293 6.293a1 1 0 00-1.414 1.414L12.586 10l-1.707 1.707a1 1 0 001.414 1.414l2.414-2.414a1 1 0 000-1.414L12.293 7.293z"/></svg>4.200 suka</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#888;font-weight:500;"><svg fill="#888" width="18" height="18" viewBox="0 0 20 20"><path d="M18 10c0 3.866-3.582 7-8 7s-8-3.134-8-7 3.582-7 8-7 8 3.134 8 7zm-8 5c3.314 0 6-2.239 6-5s-2.686-5-6-5-6 2.239-6 5 2.686 5 6 5z"/></svg>2.100 komentar</span>
+    </div>
+  </div>
+  <!-- Postingan 7 -->
+  <div class="feed-post" style="background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(40,167,69,0.07);padding:1rem 1.2rem;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <img src="https://jasapengirimanbarang.id/wp-content/uploads/2020/09/jasa-pengiriman-barang-pengiriman-mobil-dan-motor.jpg" alt="Eko, Malaysia" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <div>
+        <b style="color:#28a745;">Eko</b> <span style="color:#888;font-size:0.95em;">Malaysia • 10 jam lalu</span>
+      </div>
+    </div>
+    <div style="margin-bottom:8px;">"Akhirnya nemu juga yang bisa kirim ke Malaysia. Prosesnya mudah dan cepat. Mantap!"</div>
+    <img src="https://jasapengirimanbarang.id/wp-content/uploads/2020/09/jasa-pengiriman-barang-pengiriman-mobil-dan-motor.jpg" alt="Paket Malaysia" style="width:100%;border-radius:10px;object-fit:cover;max-height:320px;">
+    <div class="feed-badges" style="margin-top:10px;display:flex;gap:16px;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#2196f3;font-weight:600;"><svg fill="#2196f3" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1114 0A7 7 0 013 10zm7-9a9 9 0 100 18A9 9 0 0010 1zm2.293 6.293a1 1 0 00-1.414 1.414L12.586 10l-1.707 1.707a1 1 0 001.414 1.414l2.414-2.414a1 1 0 000-1.414L12.293 7.293z"/></svg>3.800 suka</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;color:#888;font-weight:500;"><svg fill="#888" width="18" height="18" viewBox="0 0 20 20"><path d="M18 10c0 3.866-3.582 7-8 7s-8-3.134-8-7 3.582-7 8-7 8 3.134 8 7zm-8 5c3.314 0 6-2.239 6-5s-2.686-5-6-5-6 2.239-6 5 2.686 5 6 5z"/></svg>1.900 komentar</span>
+    </div>
+  </div>
+  <div style="text-align:center;padding:1rem;background:#f8f9fa;border-radius:14px;margin-top:1.5rem; display:flex; align-items:center; justify-content:center; gap:1rem;">
+    <div class="spinner"></div>
+    <div>
+      <p style="color:#e53935;font-weight:700;font-size:1.1em; margin:0;">Mohon maaf, Anda tidak bisa memuat lebih banyak konten.</p>
+      <p style="color:#222;font-size:1em; margin:0.5rem 0 0 0;">mohon maaf anda belumdapat memuat konten lebih banyak karena anda belum menjadi pelanggan di warungku</p>
+    </div>
+  </div>
+</section>
+<script>
+function showNotif() {
+  document.getElementById('notif-popup').style.display = 'flex';
+}
+function closeNotif() {
+  document.getElementById('notif-popup').style.display = 'none';
+}
+</script>
+<style>
+.feed-section { padding: 0 1rem; }
+.feed-form input { border:1px solid #ccc; margin-bottom:0; }
+.feed-form button { margin-top:8px; }
+.feed-post { margin-bottom:1.2rem; }
+@media (max-width:600px) {
+  .feed-section { padding:0; }
+  .feed-form, .feed-post { padding:0.7rem 0.3rem; }
+}
+</style> 
+  <footer>
+    <div class="footer-links">
+      <a href="kebijakan.html">Kebijakan Pengembalian</a>
+      <a href="syarat.html">Syarat & Ketentuan</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-badges">
+      <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa" style="height:32px;">
+      <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="MasterCard" style="height:32px;">
+      <img src="https://img.icons8.com/fluency/48/bank-cards.png" alt="Bank Transfer" style="height:32px;">
+      <img src="https://img.icons8.com/fluency/48/000000/security-ssl.png" alt="SSL Secure" style="height:32px;">
+    </div>
+    <p>&copy; 2024 WARUNGKU. All rights reserved.</p>
+  </footer> 

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARUNGKU - Toko Kopi & Rokok Kretek Asli Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fff;
+      padding: 10px 20px;
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.2em;
+      color: #333;
+    }
+
+    .menu-toggle {
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1001;
+      color: #333;
+    }
+
+    .navbar-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 250px;
+      height: 100%;
+      background-color: #333;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      padding-top: 60px;
+    }
+
+    .navbar-menu.active {
+      transform: translateX(0);
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-list li {
+      border-bottom: 1px solid #444;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-link:hover {
+      background-color: #575757;
+    }
+
+    .cart-link {
+      background-color: #444;
+    }
+
+    #cart-count {
+      background: red;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-left: auto;
+    }
+  </style>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navbarMenu");
+      menu.classList.toggle("active");
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://hosting.renderforestsites.com/26601345/1305938/media/be5c4cc727a637f0233e2dc53049bbab.png" alt="Logo WARUNGKU" style="height:38px;width:38px;border-radius:50%;margin-right:8px;object-fit:cover;box-shadow:0 2px 8px rgba(40,167,69,0.10);">
+      <span class="logo-text">WARUNGKU</span>
+      <span class="verified-badge" style="margin-left:6px;">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Twitter_Verified_Badge.svg" alt="Verified" style="height:18px;width:auto;">
+</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <nav class="navbar-menu" id="navbarMenu">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="produk.html" class="nav-link"><i class="fas fa-box-open"></i> Produk</a></li>
+      <li><a href="tentang.html" class="nav-link"><i class="fas fa-users"></i> Tentang Kami</a></li>
+      <li><a href="tentang.html#testimoni" class="nav-link"><i class="fas fa-comment-dots"></i> Testimoni</a></li>
+      <li><a href="kontak.html" class="nav-link"><i class="fas fa-envelope"></i> Kontak</a></li>
+      <li><a href="keranjang.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Keranjang <span id="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main style="padding: 2rem 1rem; max-width: 800px; margin: auto;">
+    <section class="kebijakan-hero" style="text-align: center; padding-bottom: 2rem; border-bottom: 1px solid #eee;">
+      <h1 style="font-size: 2.5em; color: #28a745; margin-bottom: 0.5rem;">Kebijakan Pengembalian & Dana</h1>
+      <p style="font-size: 1.2em; color: #555;">Kepuasan dan kepercayaan Anda adalah prioritas utama kami.</p>
+    </section>
+
+    <section class="kebijakan-content" style="padding: 2rem 0;">
+      <div class="poin-kebijakan" style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.8em; color: #333; margin-bottom: 0.5rem;">Komitmen Kami pada Kualitas</h2>
+        <p style="line-height: 1.7; color: #555;">Setiap produk yang kami kirim telah melalui proses pengecekan kualitas yang ketat untuk memastikan Anda menerima barang dalam kondisi terbaik. Kami menjamin keaslian dan kualitas setiap item yang Anda pesan.</p>
+      </div>
+
+      <div class="poin-kebijakan" style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.8em; color: #333; margin-bottom: 0.5rem;">Kondisi Pengembalian</h2>
+        <p style="line-height: 1.7; color: #555;">Kami melayani pengembalian jika produk yang Anda terima berada dalam kondisi berikut:</p>
+        <ul style="list-style-type: disc; padding-left: 20px; color: #555; line-height: 1.7;">
+          <li>Produk rusak atau cacat saat diterima (misalnya: kemasan sobek, barang hancur).</li>
+          <li>Produk yang dikirim tidak sesuai dengan pesanan Anda (salah barang atau varian).</li>
+          <li>Produk telah melewati tanggal kedaluwarsa.</li>
+        </ul>
+      </div>
+
+      <div class="poin-kebijakan" style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.8em; color: #333; margin-bottom: 0.5rem;">Proses Pengembalian yang Mudah</h2>
+        <p style="line-height: 1.7; color: #555;">Jika Anda perlu melakukan pengembalian, ikuti langkah-langkah sederhana berikut:</p>
+        <ol style="list-style-type: decimal; padding-left: 20px; color: #555; line-height: 1.7;">
+          <li><strong>Hubungi Kami:</strong> Segera hubungi layanan pelanggan kami melalui halaman <a href="kontak.html" style="color:#28a745; text-decoration:none; font-weight:600;">Kontak</a> maksimal 3 hari setelah barang diterima.</li>
+          <li><strong>Sertakan Bukti:</strong> Kirimkan foto atau video yang jelas menunjukkan kondisi produk yang ingin dikembalikan.</li>
+          <li><strong>Ikuti Panduan:</strong> Tim kami akan memandu Anda melalui proses pengiriman kembali atau memberikan solusi terbaik, seperti pengembalian dana atau pengiriman ulang produk.</li>
+        </ol>
+      </div>
+
+      <div class="poin-kebijakan">
+        <h2 style="font-size: 1.8em; color: #333; margin-bottom: 0.5rem;">Pengecualian</h2>
+        <p style="line-height: 1.7; color: #555;">Harap dicatat bahwa kebijakan ini tidak mencakup kerusakan yang disebabkan oleh kesalahan penanganan oleh pihak pelanggan atau bea cukai di negara tujuan. Namun, kami akan selalu berusaha membantu mencarikan solusi terbaik untuk Anda.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-standar">
+      <p>&copy; 2024 WARUNGKU. All rights reserved.</p>
+  </footer>
+</body>
+</html>

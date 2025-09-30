@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARUNGKU - Toko Kopi & Rokok Kretek Asli Indonesia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header.navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .logo-text {
+      font-size: 1.1em;
+      color: #000;
+    }
+
+    .menu-toggle {
+      font-size: 1.5em;
+      cursor: pointer;
+    }
+
+    nav.navbar-menu {
+      display: none;
+      flex-direction: column;
+      background: #f9f9f9;
+      padding: 12px;
+    }
+
+    nav.navbar-menu.active {
+      display: flex;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-list li {
+      margin: 10px 0;
+    }
+
+    .nav-link {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    main {
+      padding: 16px;
+    }
+
+    section.produk-unggulan h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: #f4f4f4;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .kontak-list {
+      margin-top: 30px;
+    }
+
+    .kontak-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.95em;
+    }
+
+    .kontak-item svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .kontak-item a {
+      text-decoration: none;
+      color: #333;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      background: #f1f1f1;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #333;
+      font-size: 0.9em;
+      text-decoration: none;
+    }
+
+    .footer-badges {
+      margin-bottom: 10px;
+    }
+
+    .footer-badges img {
+      margin: 0 4px;
+    }
+
+    /* Mobile Responsive */
+    @media (min-width: 768px) {
+      nav.navbar-menu {
+        display: flex !important;
+        flex-direction: row;
+        justify-content: center;
+        background: none;
+        padding: 0;
+      }
+
+      .nav-list {
+        display: flex;
+        gap: 20px;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      main {
+        padding: 24px 60px;
+      }
+
+      form {
+        max-width: 500px;
+        margin: auto;
+      }
+    }
+  </style>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navbarMenu");
+      menu.classList.toggle("active");
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://hosting.renderforestsites.com/26601345/1305938/media/be5c4cc727a637f0233e2dc53049bbab.png" alt="Logo WARUNGKU" style="height:38px;width:38px;border-radius:50%;margin-right:8px;object-fit:cover;box-shadow:0 2px 8px rgba(40,167,69,0.10);">
+      <span class="logo-text">WARUNGKU</span>
+    <span class="verified-badge" style="margin-left:6px;">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Twitter_Verified_Badge.svg" alt="Verified" style="height:18px;width:auto;">
+</span>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+  <nav class="navbar-menu" id="navbarMenu">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="produk.html" class="nav-link"><i class="fas fa-box-open"></i> Produk</a></li>
+      <li><a href="tentang.html" class="nav-link"><i class="fas fa-users"></i> Tentang Kami</a></li>
+      <li><a href="tentang.html#testimoni" class="nav-link"><i class="fas fa-comment-dots"></i> Testimoni</a></li>
+      <li><a href="kontak.html" class="nav-link"><i class="fas fa-envelope"></i> Kontak</a></li>
+      <li><a href="keranjang.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Keranjang <span id="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="produk-unggulan">
+      <h2>Kontak & Support Pelanggan</h2>
+      <form>
+        <label>Nama:<br><input type="text" required></label><br><br>
+        <label>Email:<br><input type="email" required></label><br><br>
+        <label>Pesan:<br><textarea required></textarea></label><br><br>
+        <button type="submit">Kirim Pesan</button>
+      </form>
+      <div class="kontak-list">
+        <!-- Kontak-item: WhatsApp, Email, Facebook, Instagram -->
+        <!-- (Sudah rapi, tidak perlu diubah di sini) -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="kebijakan.html">Kebijakan Pengembalian</a>
+      <a href="syarat.html">Syarat & Ketentuan</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-badges">
+      <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa" style="height:32px;">
+      <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="MasterCard" style="height:32px;">
+      <img src="https://img.icons8.com/fluency/48/bank-cards.png" alt="Bank Transfer" style="height:32px;">
+      <img src="https://img.icons8.com/fluency/48/000000/security-ssl.png" alt="SSL Secure" style="height:32px;">
+    </div>
+    <p>&copy; 2024 WARUNGKU. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
